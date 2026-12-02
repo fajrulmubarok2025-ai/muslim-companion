@@ -69,6 +69,18 @@ jobs:
           open(p, "w", encoding="utf8").write(s)
           PY
 
+      - name: Buat ikon aplikasi
+        run: |
+          if [ -f icon.png ]; then
+            mkdir -p assets
+            cp icon.png assets/icon-only.png
+            cp icon.png assets/icon-foreground.png
+            npm install --no-save @capacitor/assets
+            npx capacitor-assets generate --android --iconBackgroundColor '#090f1d' --iconBackgroundColorDark '#090f1d'
+          else
+            echo "icon.png tidak ada, memakai ikon bawaan"
+          fi
+
       - name: Sinkron aset web
         run: npx cap sync android
 
