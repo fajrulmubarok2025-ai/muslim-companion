@@ -77,6 +77,12 @@ jobs:
             cp icon.png assets/icon-foreground.png
             npm install --no-save @capacitor/assets
             npx capacitor-assets generate --android --iconBackgroundColor '#090f1d' --iconBackgroundColorDark '#090f1d'
+            RES=android/app/src/main/res
+            mkdir -p $RES/values
+            printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="icon_bg">#090f1d</color>\n</resources>\n' > $RES/values/icon_bg.xml
+            for f in $RES/mipmap-anydpi-v26/*.xml; do
+              if [ -f "$f" ]; then sed -i 's#@mipmap/ic_launcher_background#@color/icon_bg#g' "$f"; fi
+            done
           else
             echo "icon.png tidak ada, memakai ikon bawaan"
           fi
